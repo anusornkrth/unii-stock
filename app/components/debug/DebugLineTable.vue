@@ -9,7 +9,7 @@
       </select>
       <input
         v-model="keyword"
-        placeholder="ค้นหา orderId / สินค้า (contains)"
+        placeholder="ค้นหาเลขออเดอร์ / สินค้า (contains)"
         class="w-full sm:w-64 rounded-lg border border-gray-200 px-3 py-1.5 text-sm"
       >
       <span class="text-sm text-gray-500">{{ filtered.length }} แถว</span>
@@ -20,7 +20,7 @@
         <thead class="sticky top-0 z-10 bg-gray-50 text-left text-xs text-gray-500">
           <tr>
             <th class="px-3 py-2">ประเภท</th>
-            <th class="px-3 py-2">orderId</th>
+            <th class="px-3 py-2">เลขออเดอร์</th>
             <th class="px-3 py-2">วันที่</th>
             <th class="px-3 py-2">Category</th>
             <th class="px-3 py-2">SubCategory</th>

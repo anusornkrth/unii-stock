@@ -117,7 +117,7 @@
     <!-- หน้าต่างรายละเอียดรายออเดอร์ -->
     <CommonOrderDetailModal v-if="detail" :type="type" :row="detail" :lines="detailLines" @close="detail = null" />
     <p class="border-t px-4 py-3 text-[13px] leading-relaxed" :class="t.note">
-      <b class="font-semibold">เลขออเดอร์</b> orderId ไม่ซ้ำ เรียงตามวันที่ (เก่า → ใหม่) ·
+      <b class="font-semibold">เลขออเดอร์</b> ไม่ซ้ำ เรียงตามวันที่ (เก่า → ใหม่) ·
       <b class="font-semibold">ราคา</b> ต่ำสุด – สูงสุดของรายการในกลุ่ม ·
       <b class="font-semibold">ยอดรวม</b> ใช้ค่า total จาก API
     </p>

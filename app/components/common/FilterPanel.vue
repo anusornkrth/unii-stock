@@ -46,7 +46,7 @@
     >
       <!-- วันที่ -->
       <div>
-        <span :class="label">วันที่ (orderFinishedDate)</span>
+        <span :class="label">วันที่</span>
         <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
           <input v-model="f.dateFrom" type="date" :max="f.dateTo || undefined" :class="input" aria-label="ตั้งแต่วันที่">
           <span class="text-slate-300">–</span>
@@ -78,7 +78,7 @@
 
       <!-- orderId -->
       <div>
-        <label :class="label" for="f-order">หมายเลขคำสั่งซื้อ (orderId)</label>
+        <label :class="label" for="f-order">หมายเลขคำสั่งซื้อ</label>
         <div class="flex gap-2">
           <input
             id="f-order"
@@ -86,7 +86,7 @@
             :placeholder="f.orderIdMode === 'exact' ? 'เช่น UNII20240507100042' : 'เช่น 202405'"
             :class="input"
           >
-          <div class="flex shrink-0 rounded-xl bg-primary-50 p-1 ring-1 ring-primary-100 text-sm font-medium" role="group" aria-label="รูปแบบการค้นหา orderId">
+          <div class="flex shrink-0 rounded-xl bg-primary-50 p-1 ring-1 ring-primary-100 text-sm font-medium" role="group" aria-label="รูปแบบการค้นหาเลขออเดอร์">
             <button
               v-for="m in (['contains', 'exact'] as const)"
               :key="m"
@@ -100,7 +100,7 @@
           </div>
         </div>
         <p class="mt-1.5 text-xs text-slate-500">
-          {{ f.orderIdMode === 'exact' ? 'Exact — orderId ต้องตรงทุกตัวอักษร' : 'Contains — orderId มีข้อความนี้อยู่' }} · ไม่สนตัวพิมพ์เล็ก/ใหญ่
+          {{ f.orderIdMode === 'exact' ? 'Exact — เลขออเดอร์ต้องตรงทุกตัวอักษร' : 'Contains — เลขออเดอร์มีข้อความนี้อยู่' }} · ไม่สนตัวพิมพ์เล็ก/ใหญ่
         </p>
       </div>
 
@@ -171,7 +171,7 @@ const chips = computed(() => {
   if (f.subCategoryId)
     list.push({ key: 'sub', label: stock.subCategoryMap.get(f.subCategoryId) ?? f.subCategoryId, clear: () => { f.subCategoryId = '' } })
   if (f.orderId.trim())
-    list.push({ key: 'order', label: `orderId ${f.orderIdMode === 'exact' ? '=' : '∋'} ${f.orderId.trim()}`, clear: () => { f.orderId = '' } })
+    list.push({ key: 'order', label: `เลขออเดอร์ ${f.orderIdMode === 'exact' ? '=' : '∋'} ${f.orderId.trim()}`, clear: () => { f.orderId = '' } })
   if (isNum(f.priceMin) || isNum(f.priceMax))
     list.push({ key: 'price', label: `ราคา ${isNum(f.priceMin) ? f.priceMin : '…'} – ${isNum(f.priceMax) ? f.priceMax : '…'}`, clear: () => { f.priceMin = null; f.priceMax = null } })
   if (f.grades.length)
