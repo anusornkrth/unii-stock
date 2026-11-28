@@ -22,11 +22,12 @@ export function useStock() {
   function fetchAll() {
     if (pending) return pending
     pending = (async () => {
-      const { getTransactions, getProducts } = useApi()
       loading.value = true
       error.value = null
       const start = Date.now()
       try {
+        // อยู่ใน try: ถ้าตั้งค่า API URL ไม่ครบ จะแสดงแถบ error แทนหน้า 500
+        const { getTransactions, getProducts } = useApi()
         const [t, p] = await Promise.all([getTransactions(), getProducts()])
         transactions.value = t
         categories.value = p.productList ?? []

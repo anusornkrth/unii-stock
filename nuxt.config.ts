@@ -22,8 +22,9 @@ export default defineNuxtConfig({
   },
   runtimeConfig: {
     public: {
-      // ค่าถูกแทนที่ด้วย NUXT_PUBLIC_API_URL จากไฟล์ .env
-      apiUrl: '',
+      // ค่าเริ่มต้น (URL สาธารณะ ไม่ใช่ความลับ) → clone / deploy แล้วใช้งานได้ทันที
+      // ถ้าตั้ง NUXT_PUBLIC_API_URL ใน .env หรือใน Vercel จะถูกใช้แทนค่านี้
+      apiUrl: 'https://apirecycle.unii.co.th',
     },
   },
 })
