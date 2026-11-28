@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans Thai", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* primary: #4534f0 */
+  --color-primary: #4534f0;
+  --color-primary-50: #f3f2fe;
+  --color-primary-100: #e5e2fd;
+  --color-primary-200: #cbc5fb;
+  --color-primary-700: #3523c9;
+  --color-primary-800: #2a1ca0;
+  --color-primary-900: #1e1660;
+
+  /* secondary: #b42996 */
+  --color-secondary: #b42996;
+  --color-secondary-50: #fcf1f9;
+  --color-secondary-100: #f7def0;
+  --color-secondary-200: #efbde1;
+  --color-secondary-700: #8f2078;
+  --color-secondary-800: #6e195c;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  @apply text-slate-800 antialiased;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+  background:
+    radial-gradient(60rem 30rem at 0% 0%, rgb(69 52 240 / 0.10), transparent 60%),
+    radial-gradient(50rem 28rem at 100% 0%, rgb(180 41 150 / 0.09), transparent 60%),
+    var(--color-primary-50);
+  background-attachment: fixed;
+}
+
+::selection {
+  background: var(--color-primary-200);
+}
+
+/* scrollbar ที่เห็นชัด ใช้ได้ทั้งแนวนอนและแนวตั้ง */
+@utility scrollbar-visible {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(69 52 240 / 0.55) var(--color-primary-50);
+
+  &::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  &::-webkit-scrollbar-track {
+    background: var(--color-primary-50);
+  }
+  &::-webkit-scrollbar-thumb {
+    background: rgb(69 52 240 / 0.55);
+    border-radius: 9999px;
+    border: 2px solid var(--color-primary-50);
+  }
+  &::-webkit-scrollbar-thumb:hover {
+    background: var(--color-secondary);
+  }
+}
+
+/* คอลัมน์แรกของตารางค้างไว้ตอนเลื่อนซ้าย-ขวา */
+.sticky-col {
+  position: sticky;
+  left: 0;
+}
+/* เส้นแบ่งคอลัมน์ที่ค้างไว้ (ไม่ใช้เงา) */
+[data-scrolled="true"] .sticky-col {
+  border-right: 1px solid var(--color-primary-200);
+}
+
+@keyframes loading {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(300%); }
+}
